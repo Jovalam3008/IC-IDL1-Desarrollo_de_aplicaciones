@@ -1,169 +1,93 @@
 # Sistema de Gestión de Recursos Humanos (RR.HH.)
 
-Aplicación web educativa desarrollada en **Python** con **Flask** que demuestra conceptos fundamentales de **Programación Orientada a Objetos (POO)**, incluyendo herencia, encapsulamiento, polimorfismo y manejo de listas/arreglos.
+Aplicación web interactiva construida con **Streamlit** para la gestión y visualización de la estructura organizacional de personal, con énfasis en jerarquías, asignación de cupos por área y relaciones supervisoras.
 
----
+## 🎯 Características
 
-## 🎯 Descripción
+- **Gestión de personal**: Almacenamiento y administración de trabajadores con información de puesto, jefe inmediato y estado
+- **Validación de cupos**: Verificación automática del cumplimiento de cupos asignados por área
+- **Listado interactivo**: Tabla HTML dinámica con información completa del personal
+- **Flujograma visual**: Diagrama SVG del proceso de implementación del sistema
+- **Diseño POO**: Implementación basada en programación orientada a objetos con herencia, encapsulamiento y polimorfismo
+- **Interfaz web**: Interfaz moderna y responsiva usando Streamlit
 
-Este proyecto implementa un sistema para gestionar la plantilla de personal de una empresa ficticia llamada **Business Corporation**. Incluye:
+## 📋 Requisitos
 
-- **Modelo de datos jerárquico**: Gerentes, Jefes de Área, Asistentes y Personal Técnico
-- **Vista web interactiva**: Tablas HTML generadas dinámicamente con bucles Jinja2
-- **Diagrama visual**: Flujograma SVG del proceso de implementación
-- **Validación de reglas de negocio**: Verificación de cupos máximos por área
+- Python 3.8+
+- Streamlit >= 1.28.0
 
----
+## 🚀 Instalación
 
-## 🏗️ Estructura del Proyecto
-
-```
-.
-├── app.py                 # Aplicación Flask principal; define rutas y vistas HTML
-├── trabajadores.py        # Modelo POO: clases de trabajadores y datos
-├── flujograma.py         # Generación del diagrama SVG del proceso
-├── requirements.txt      # Dependencias del proyecto
-└── README.md            # Este archivo
-```
-
----
-
-## 📚 Conceptos de POO Implementados
-
-### **Herencia**
-- Clase base abstracta `Trabajador` con cuatro subclases especializadas:
-  - `Gerente`: Dirección general (sin jefe inmediato)
-  - `JefeArea`: Coordinación de áreas (reporta al gerente)
-  - `Asistente`: Apoyo administrativo (reporta a jefe de área)
-  - `Tecnico`: Especialista operativo con años de experiencia
-
-### **Encapsulamiento**
-- Atributos privados (prefijo `_`) con getters y setters públicos
-- Ejemplo: `_nombre`, `_apellido`, `_estado`
-
-### **Polimorfismo**
-- Método abstracto `get_resumen()` implementado diferente en cada subclase
-- Método `get_estado()` usando `match/case` para lógica condicional
-
-### **Arreglos y Bucles**
-- Uso de listas (`list[Trabajador]`) para almacenar objetos
-- Iteración con `for` en templates Jinja2 y funciones Python
-
----
-
-## 🚀 Requisitos
-
-- **Python 3.10+**
-- **Flask 3.0.0+**
-
----
-
-## 📦 Instalación
-
-1. **Clonar el repositorio:**
+1. **Clonar o descargar el repositorio:**
    ```bash
-   git clone https://github.com/Jovalam3008/IC-IDL1-Desarrollo_de_aplicaciones.git
-   cd c:\Users\User\Desktop\v1
+   cd v1
    ```
 
-2. **Crear un entorno virtual (recomendado):**
-   ```bash
-   python -m venv venv
-   venv\Scripts\activate  # En Windows
-   ```
-
-3. **Instalar dependencias:**
+2. **Instalar dependencias:**
    ```bash
    pip install -r requirements.txt
    ```
 
----
+## 📌 Uso
 
-## 🎮 Uso
+Ejecutar la aplicación desde la terminal:
 
-### Ejecutar la aplicación:
 ```bash
-python app.py
+streamlit run app.py
 ```
 
-La aplicación estará disponible en:
-- **Listado de trabajadores**: `http://127.0.0.1:5000/`
-- **Flujograma del proceso**: `http://127.0.0.1:5000/flujograma`
+La aplicación se abrirá en tu navegador predeterminado en `http://localhost:8501`
 
-### Características de la interfaz:
+## 📁 Estructura del Proyecto
 
-| Ruta | Descripción |
-|------|-------------|
-| `/` | Tabla HTML con listado completo de 19 trabajadores, incluyendo nombre, puesto, jefe inmediato y estado |
-| `/flujograma` | Diagrama visual (SVG) con los 7 pasos del proceso de implementación |
-
----
-
-## 📊 Datos de Ejemplo
-
-La aplicación carga automáticamente una plantilla de personal con:
-
-- **1 Gerente**: Patricia Mendoza
-- **5 Jefes de Área**: Marketing, Sistemas, Producción, Logística, Recursos Humanos
-- **7 Asistentes**: Distribuidos entre las áreas (máx. 2 por área)
-- **5 Técnicos**: Con años de experiencia variable (máx. 5 por área)
-
-### Validaciones implementadas:
-- ✅ Máximo 2 asistentes por área
-- ✅ Máximo 5 técnicos por área
-- ✅ Todo técnico que no sea gerente debe tener jefe asignado
-- ✅ Estados de trabajador: Activo, Término de Contrato (TC), Despido (D), Renuncia (R)
-
----
-
-## 🔧 Estructura Técnica
-
-### `trabajadores.py` - Clases POO
-
-```python
-# Clase base abstracta
-class Trabajador(ABC):
-    # Métodos getters/setters para encapsulamiento
-    # Métodos polimórficos get_resumen() y get_estado()
+```
+v1/
+├── app.py                 # Aplicación principal Streamlit
+├── trabajadores.py        # Modelo POO: clases Trabajador, JefeArea
+├── flujograma.py         # Generación de diagrama SVG del proceso
+├── requirements.txt      # Dependencias del proyecto
+└── README.md             # Este archivo
 ```
 
-**Subclases especializadas** con comportamientos únicos según el puesto.
+## 🏗️ Arquitectura
 
-### `app.py` - Aplicación Flask
+### Módulo `trabajadores.py`
+Define la jerarquía de clases para la gestión del personal:
+- **`Trabajador`**: Clase base abstracta con propiedades comunes (nombre, apellido, jefe inmediato, estado)
+- **`JefeArea`**: Subclase representando jefes de área con responsabilidades de supervisión
+- Métodos de validación y construcción de la plantilla de personal
 
-- Ruta `/`: Genera tabla HTML dinámicamente
-- Ruta `/flujograma`: Inserta el diagrama SVG en HTML
-- Templates Jinja2 con bucles `{% for t in trabajadores %}`
+### Módulo `flujograma.py`
+Genera un diagrama SVG mostrando el flujo de implementación:
+1. Inicio: historia de usuario
+2. Análisis de jerarquías y reglas de negocio
+3. Diseño POO
+4. Codificación en Python
+5. Poblamiento de datos
+6. Vista web
+7. Fin
 
-### `flujograma.py` - Generación SVG
+### Módulo `app.py`
+Aplicación Streamlit que:
+- Construye la plantilla de personal
+- Valida cupos por área
+- Genera tabla HTML con información de trabajadores
+- Renderiza el flujograma del proceso
 
-Función `svg_flujograma_proceso()` que retorna código SVG con:
-- 7 cajas de proceso
-- Flechas automáticas entre pasos
-- Estilos CSS incrustados
+## 💡 Conceptos Implementados
+
+- **Programación Orientada a Objetos**: Herencia, encapsulamiento (getters/setters), polimorfismo
+- **Validación de datos**: Verificación de reglas de negocio (cupos por área)
+- **Estructuras de datos**: Uso de listas de objetos y referencias bidireccionales
+- **Generación dinámica de HTML**: Tablas construidas mediante bucles sobre colecciones
+
+## 📝 Notas
+
+- Las consultas sobre jefe inmediato utilizan referencias de objetos, permitiendo navegación jerárquica
+- El sistema escapa caracteres especiales en HTML para evitar vulnerabilidades
+- La validación de cupos se realiza al iniciar la aplicación mediante aserciones
 
 ---
 
-## 📝 Notas Educativas
-
-Este proyecto fue desarrollado como ejercicio de **Introducción a Programación** para:
-
-- ✅ Aplicar principios SOLID (Single Responsibility, Open/Closed)
-- ✅ Demostrar herencia y polimorfismo
-- ✅ Usar estructuras de datos (listas, diccionarios)
-- ✅ Generar contenido dinámico con templates web
-- ✅ Validar reglas de negocio complejas
-
----
-
-## 📄 Licencia
-
-Proyecto educativo. Libre para uso y modificación.
-
----
-
-## 👤 Autor
-
-Desarrollado por: **Jovalam3008**
-
-Repositorio: [IC-IDL1-Desarrollo_de_aplicaciones](https://github.com/Jovalam3008/IC-IDL1-Desarrollo_de_aplicaciones.git)
+**Versión**: 1.0  
+**Última actualización**: Marzo 2026
